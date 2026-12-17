@@ -37,7 +37,13 @@ Count <- 7
 // Return the index of BTitle, or 0 if it is not present.
 // ---------------------------------------------------------------
 FUNCTION FindTitle(BTitle : STRING) RETURNS INTEGER
-    // TODO
+    DECLARE i:INTEGER
+    FOR i <- 1 TO Count
+        IF Titles[i]=BTitle THEN
+           RETURN i
+        ENDIF
+    NEXT i
+
     RETURN 0
 ENDFUNCTION
 
@@ -48,7 +54,26 @@ ENDFUNCTION
 // Do nothing if the array is full.
 // ---------------------------------------------------------------
 PROCEDURE InsertTitle(Position : INTEGER, BTitle : STRING)
-    // TODO
+          DECLARE i :INTEGER
+          DECLARE temp:STRING
+          DECLARE temp_copy:INTEGER
+          IF Count<9 THEN
+              temp<-Titles[Position]
+              Titles[Position]<-BTitle
+              FOR i <- Position TO 9
+                  temp<-Titles[i+1]
+                  Titles[i]<-temp
+              NEXT i
+             
+              
+              temp_copy<-Copy[Position]
+              Copy[Position]<-0
+              FOR i <- Position TO 9
+                 temp_copy<-Copy[i+1]
+                 Copy[i]<-temp_copy
+              NEXT i
+              Count<-Count+1
+          ENDIF 
 ENDPROCEDURE
 
 
@@ -57,7 +82,27 @@ ENDPROCEDURE
 // one place to the left, clear the last used slot and update Count.
 // ---------------------------------------------------------------
 PROCEDURE RemoveTitle(Position : INTEGER)
-    // TODO
+    DECLARE i :INTEGER
+          DECLARE temp:STRING
+          DECLARE temp_copy:INTEGER
+          IF Count>0 THEN
+              temp<-Titles[Position]
+              Titles[Position]<-BTitle
+              FOR i <- Count TO Position, -1
+                  temp<-Titles[i-1]
+                  Titles[i]<-temp
+              NEXT i
+             
+              
+              temp_copy<-Copy[Position]
+              Copy[Position]<-0
+              FOR i <- Count TO Position,-1
+                 temp_copy<-Copy[i-1]
+                 Copy[i]<-temp_copy
+              NEXT i
+              Count<-Count+1
+          ENDIF 
+          
 ENDPROCEDURE
 
 
@@ -66,12 +111,13 @@ ENDPROCEDURE
 // nothing is removed. Use FindTitle and RemoveTitle.
 // ---------------------------------------------------------------
 PROCEDURE RemoveByTitle(BTitle : STRING)
-    // TODO
+    IF FindTitle(BTitle)<>0 THEN
+       RemoveTitle(FindTitle(BTitle))
 ENDPROCEDURE
 
 
 // ---------------------------------------------------------------
 // Trace check (write your answers as comments):
-// After InsertTitle(3, "Moby"): Titles[3] = ______, Count = ______
-// After RemoveTitle(1):         Titles[1] = ______, Count = ______
+// After InsertTitle(3, "Moby"): Titles[3] = ____Moby__, Count = __8____
+// After RemoveTitle(1):         Titles[1] = ___Emma___, Count = ____7__
 // ---------------------------------------------------------------
